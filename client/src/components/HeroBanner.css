@@ -1,0 +1,121 @@
+/* Additional utility styles for the glitch effect integration */
+
+/* Ensure smooth transitions */
+.hero-banner * {
+  transition: opacity 0.3s ease;
+}
+
+/* Optional: Add particle effect overlay */
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(22, 160, 133, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Optional: Add scan line effect */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.hero-banner.with-scanline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(22, 160, 133, 0.8),
+    transparent
+  );
+  animation: scanline 3s linear infinite;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Team-specific title colors */
+.hero-title.red-team-hero {
+  text-shadow: 
+    0 0 10px rgba(231, 76, 60, 0.8),
+    0 0 20px rgba(231, 76, 60, 0.6),
+    0 0 30px rgba(231, 76, 60, 0.4),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title.blue-team-hero {
+  text-shadow: 
+    0 0 10px rgba(52, 152, 219, 0.8),
+    0 0 20px rgba(52, 152, 219, 0.6),
+    0 0 30px rgba(52, 152, 219, 0.4),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title.admin-team-hero {
+  text-shadow: 
+    0 0 10px rgba(243, 156, 18, 0.8),
+    0 0 20px rgba(243, 156, 18, 0.6),
+    0 0 30px rgba(243, 156, 18, 0.4),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Loading state for hero banner */
+.hero-banner.loading {
+  background: #000;
+}
+
+.hero-banner.loading .hero-content {
+  opacity: 0.5;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .hero-title {
+    text-shadow: 
+      2px 2px 4px rgba(0, 0, 0, 1),
+      -1px -1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title {
+    animation: none !important;
+  }
+  
+  .hero-banner.with-scanline::before {
+    animation: none !important;
+    display: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .hero-banner {
+    height: auto !important;
+    background: white !important;
+  }
+  
+  .hero-banner canvas {
+    display: none !important;
+  }
+  
+  .hero-title {
+    color: black !important;
+    text-shadow: none !important;
+  }
+}
